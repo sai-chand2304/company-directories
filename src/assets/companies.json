@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Google", "industry": "Tech", "location": "USA" },
+  { "id": 2, "name": "Infosys", "industry": "IT", "location": "India" },
+  { "id": 3, "name": "BMW", "industry": "Automobile", "location": "Germany" },
+  { "id": 4, "name": "TCS", "industry": "IT", "location": "India" },
+  { "id": 5, "name": "Amazon", "industry": "E-commerce", "location": "USA" }
+]
