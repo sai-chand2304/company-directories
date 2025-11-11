@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <h2>Companies Directory</h2>
 
   <div class="filters">
@@ -29,4 +29,51 @@
       </tr>
     </tbody>
   </table>
+</div> -->
+<div class="filters">
+  <!-- Search box -->
+  <input
+    type="text"
+    placeholder="Search by name..."
+    [ngModel]="(searchText$ | async) || ''"
+    (ngModelChange)="onSearchChange($event)"
+  />
+
+  <!-- Industry dropdown -->
+  <select
+    [ngModel]="(selectedIndustry$ | async) || 'All'"
+    (ngModelChange)="onIndustryChange($event)"
+  >
+    <option *ngFor="let industry of (industries$ | async)" [value]="industry">
+      {{ industry }}
+    </option>
+  </select>
+
+  <!-- Location dropdown -->
+  <select
+    [ngModel]="(selectedLocation$ | async) || 'All'"
+    (ngModelChange)="onLocationChange($event)"
+  >
+    <option *ngFor="let location of (locations$ | async)" [value]="location">
+      {{ location }}
+    </option>
+  </select>
 </div>
+
+<!-- Company table -->
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Industry</th>
+      <th>Location</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let company of (companies$ | async)">
+      <td>{{ company.name }}</td>
+      <td>{{ company.industry }}</td>
+      <td>{{ company.location }}</td>
+    </tr>
+  </tbody>
+</table>
